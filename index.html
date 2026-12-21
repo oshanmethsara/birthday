@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Pacifico&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <!-- Persistent Blurred Couple Background (fades in when letter opens, stays to the end) -->
+    <div class="bg-photo-layer" id="bgPhotoLayer" aria-hidden="true">
+      <img src="./assets/bg-letter.jpg" alt="Couple background" class="bg-photo" />
+      <div class="bg-photo-scrim"></div>
+    </div>
+
+    <!-- Rising colorful hearts, balloons, emojis & stars (unblurred background layer) -->
+    <div class="rising-layer" id="risingLayer" aria-hidden="true"></div>
+
+    <!-- Stage 1: Big Heart Reveal + Glass Card ("Hey Beautiful") -->
+    <section class="stage active" id="stageWelcome" aria-label="Welcome">
+      <div class="heart-reveal-wrap" id="heartRevealWrap">
+        <div class="glass-card welcome-card">
+          <p class="eyebrow">A TINY SURPRISE FOR YOU</p>
+          <h1 class="welcome-title">Hey Beautiful</h1>
+          <p class="welcome-sub">
+            Today is not just another day. It is the day my favorite person came into this world.
+          </p>
+          <button type="button" class="btn-surprise pop-in" id="openSurpriseBtn">
+            Open Your Surprise 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Catch My Heart Mini-Game (0/5 -> 5/5) -->
+    <section class="stage" id="stageGame" aria-label="Catch my heart game">
+      <div class="glass-card game-card">
+        <h2 class="game-title">First, catch my heart</h2>
+        <p class="game-sub">Click the floating heart 5 times to unlock your birthday wish.</p>
+        <p class="game-counter" id="gameCounter">Caught: 0/5</p>
+
+        <div class="game-arena" id="gameArena">
+          <button
+            type="button"
+            class="target-heart"
+            id="targetHeart"
+            aria-label="Catch heart"
+          >
+            💖
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Envelope + Purple Wax Seal + Gold Crack (Option B) + Letter Reveal -->
+    <section class="stage" id="stageLetter" aria-label="Birthday letter">
+      <button type="button" class="restart-pill" id="restartBtn">↻ restart</button>
+
+      <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope-card" id="envelopeCard">
+          <!-- Paper sheet inside envelope -->
+          <article class="letter-sheet" id="letterSheet">
+            <div class="letter-inner">
+              <p class="letter-greeting" id="letterGreeting">Olivia.</p>
+
+              <p class="letter-paragraph">
+                You asked me to say it in a voice message. I really tried. I recorded it about ten
+                times — and every time my voice shook, and I deleted it all.
+              </p>
+
+              <p class="letter-paragraph">
+                Because one voice can’t say it. It is far too little for what I feel for you.
+              </p>
+
+              <p class="letter-paragraph">
+                So I asked the whole world for help. Every language, every word there is about you.
+              </p>
+
+              <p class="letter-paragraph">
+                Tap below. It’s what I couldn’t record.
+              </p>
+
+              <p class="letter-sign" id="letterSign">Daniyar</p>
+            </div>
+          </article>
+
+          <!-- Envelope front & flap -->
+          <div class="envelope-body">
+            <div class="envelope-flap" id="envelopeFlap"></div>
+            <div class="envelope-pocket"></div>
+
+            <!-- Purple Wax Seal + Option B (3 gold cracks -> 3 large pieces fall) -->
+            <button
+              type="button"
+              class="wax-seal-btn"
+              id="waxSealBtn"
+              aria-label="Break wax seal and open letter"
+            >
+              <span class="seal-piece seal-piece--left"></span>
+              <span class="seal-piece seal-piece--right"></span>
+              <span class="seal-piece seal-piece--bottom"></span>
+
+              <!-- 3 gold crack lines -->
+              <svg class="gold-cracks" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M50 50 L24 18" />
+                <path d="M50 50 L82 26" />
+                <path d="M50 50 L52 92" />
+              </svg>
+            </button>
+
+            <p class="envelope-name floating-name" id="envelopeName">Olivia</p>
+          </div>
+        </div>
+
+        <p class="open-this-text floating-hint" id="openThisText">open this</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
