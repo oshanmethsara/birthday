@@ -23,6 +23,11 @@
     <!-- Rising colorful hearts, balloons, emojis & stars (unblurred background layer) -->
     <div class="rising-layer" id="risingLayer" aria-hidden="true"></div>
 
+    <!-- Big Heart Intro Animation (expands over screen, then reveals glass card) -->
+    <div class="heart-intro-overlay" id="heartIntroOverlay" aria-hidden="true">
+      <div class="big-heart-shape"></div>
+    </div>
+
     <!-- Stage 1: Big Heart Reveal + Glass Card ("Hey Beautiful") -->
     <section class="stage active" id="stageWelcome" aria-label="Welcome">
       <div class="heart-reveal-wrap" id="heartRevealWrap">
@@ -124,6 +129,6 @@
     </section>
   </main>
 
-  <script src="./script.js"></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>
