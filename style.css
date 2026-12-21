@@ -137,46 +137,71 @@ body {
   transform: scale(1);
 }
 
-/* Big Heart Reveal (2.1.jpg - 2.2.jpg inspired) */
-.heart-reveal-wrap {
-  width: 100%;
-  max-width: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: path("M 220 410 C 220 410 20 275 20 135 C 20 62 78 18 140 18 C 180 18 208 40 220 68 C 232 40 260 18 300 18 C 362 18 420 62 420 135 C 420 275 220 410 220 410 Z");
-  animation: heartGrowReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Full-screen Big Heart Intro Overlay (expands then fades out) */
+.heart-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #ff85b3 0%, #e45b91 65%, #b93b72 100%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
 }
 
-.heart-reveal-wrap.expanded {
-  clip-path: inset(0 round 28px);
-  max-width: 430px;
-  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+.heart-intro-overlay.done {
+  opacity: 0;
+  visibility: hidden;
 }
 
-@keyframes heartGrowReveal {
+.big-heart-shape {
+  width: min(74vw, 310px);
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(160deg, #fff3f8 0%, #ff9fc4 55%, #f05a94 100%);
+  clip-path: path("M 155 285 C 155 285 18 192 18 98 C 18 46 58 14 102 14 C 130 14 148 30 155 50 C 162 30 180 14 208 14 C 252 14 292 46 292 98 C 292 192 155 285 155 285 Z");
+  transform: scale(0.25);
+  filter: drop-shadow(0 20px 45px rgba(120, 15, 62, 0.35));
+  animation: bigHeartZoom 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bigHeartZoom {
   0% {
-    transform: scale(0.22);
-    opacity: 0.2;
+    transform: scale(0.2);
+    opacity: 0.3;
   }
-  65% {
-    transform: scale(1.04);
+  55% {
+    transform: scale(1.08);
     opacity: 1;
   }
   100% {
-    transform: scale(1);
-    opacity: 1;
+    transform: scale(5.5);
+    opacity: 0;
   }
+}
+
+/* Remove clipping from welcome card so text NEVER cuts on Samsung M12 */
+.heart-reveal-wrap {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
 }
 
 /* Glass Blur Card */
 .glass-card {
+  position: relative;
+  z-index: 6;
+  pointer-events: auto;
   width: 100%;
   max-width: 420px;
-  padding: 36px 24px 32px;
+  padding: 34px 22px 30px;
   border-radius: 26px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255, 244, 249, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 20px 50px rgba(70, 32, 65, 0.16);
@@ -225,6 +250,9 @@ body {
   cursor: pointer;
   opacity: 0;
   transform: translateY(14px) scale(0.92);
+  position: relative;
+  z-index: 10;
+  touch-action: manipulation;
 }
 
 .btn-surprise.pop-in {
