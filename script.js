@@ -2,6 +2,7 @@
   const app = document.getElementById("app");
   const bgPhotoLayer = document.getElementById("bgPhotoLayer");
   const risingLayer = document.getElementById("risingLayer");
+  const heartIntroOverlay = document.getElementById("heartIntroOverlay");
 
   const stageWelcome = document.getElementById("stageWelcome");
   const stageGame = document.getElementById("stageGame");
@@ -29,6 +30,20 @@
     "💖", "💕", "💗", "🎈", "🎈", "✨", "⭐", "🌸", "🎀", "💝"
   ];
 
+  function playHeartIntro() {
+    if (!heartIntroOverlay) return;
+    heartIntroOverlay.classList.remove("done");
+    const shape = heartIntroOverlay.querySelector(".big-heart-shape");
+    if (shape) {
+      shape.style.animation = "none";
+      void shape.offsetHeight;
+      shape.style.animation = "";
+    }
+    window.setTimeout(() => {
+      heartIntroOverlay.classList.add("done");
+    }, 1150);
+  }
+
   function spawnRisingItem() {
     if (!risingLayer) return;
     const item = document.createElement("span");
@@ -38,11 +53,54 @@
     const leftPct = Math.random() * 94 + 3;
     const sizeRem = (Math.random() * 0.9 + 0.95).toFixed(2);
     const durSec = (Math.random() * 4.2 + 5.2).toFixed(2);
-    const driftPx = `${Math.round((Math.random() - 0.5) * 90)}px`; const rotDeg = `${Math.round((Math.random() - 0.5) * 55)}deg`;
+    const driftPx = `${Math.round((Math.random() - 0.5) * 90)}px`;
+    const rotDeg = `${Math.round((Math.random() - 0.5) * 55)}deg`;
 
-    item.style.left = `${leftPct}\%`; item.style.fontSize = `${sizeRem}rem`;
-    item.style.setProperty("--dur", `${durSec}s`); item.style.setProperty("--drift", driftPx); item.style.setProperty("--rot", rotDeg);  risingLayer.appendChild(item); window.setTimeout(() => item.remove(), parseFloat(durSec) * 1000 + 200); }  function startRisingParticles() { stopRisingParticles(); for (let i = 0; i < 8; i += 1) { window.setTimeout(spawnRisingItem, i * 220); } risingTimer = window.setInterval(spawnRisingItem, 580); }  function stopRisingParticles() { if (risingTimer) { clearInterval(risingTimer); risingTimer = null; } }  function switchStage(nextStage) { [stageWelcome, stageGame, stageLetter].forEach((stage) => { stage.classList.toggle("active", stage === nextStage); }); }  function moveHeartRandomly() { if (!gameArena \vert{}\vert{} !targetHeart) return; const pad = 38; const maxX = Math.max(pad, gameArena.clientWidth - pad); const maxY = Math.max(pad, gameArena.clientHeight - pad); const x = Math.random() * (maxX - pad) + pad; const y = Math.random() * (maxY - pad) + pad; targetHeart.style.left = `${x}px`;
-    targetHeart.style.top = `${y}px`; }  function startHeartGame() { caughtCount = 0; gameCounter.textContent = `Caught: 0/${TARGET_CATCHES}`;
+    item.style.left = `${leftPct}%`;
+    item.style.fontSize = `${sizeRem}rem`;
+    item.style.setProperty("--dur", `${durSec}s`);
+    item.style.setProperty("--drift", driftPx);
+    item.style.setProperty("--rot", rotDeg);
+
+    risingLayer.appendChild(item);
+    window.setTimeout(() => item.remove(), parseFloat(durSec) * 1000 + 200);
+  }
+
+  function startRisingParticles() {
+    stopRisingParticles();
+    for (let i = 0; i < 8; i += 1) {
+      window.setTimeout(spawnRisingItem, i * 220);
+    }
+    risingTimer = window.setInterval(spawnRisingItem, 580);
+  }
+
+  function stopRisingParticles() {
+    if (risingTimer) {
+      clearInterval(risingTimer);
+      risingTimer = null;
+    }
+  }
+
+  function switchStage(nextStage) {
+    [stageWelcome, stageGame, stageLetter].forEach((stage) => {
+      stage.classList.toggle("active", stage === nextStage);
+    });
+  }
+
+  function moveHeartRandomly() {
+    if (!gameArena || !targetHeart) return;
+    const pad = 38;
+    const maxX = Math.max(pad, gameArena.clientWidth - pad);
+    const maxY = Math.max(pad, gameArena.clientHeight - pad);
+    const x = Math.random() * (maxX - pad) + pad;
+    const y = Math.random() * (maxY - pad) + pad;
+    targetHeart.style.left = `${x}px`;
+    targetHeart.style.top = `${y}px`;
+  }
+
+  function startHeartGame() {
+    caughtCount = 0;
+    gameCounter.textContent = `Caught: 0/${TARGET_CATCHES}`;
     switchStage(stageGame);
     moveHeartRandomly();
     clearInterval(heartMoveTimer);
@@ -99,12 +157,18 @@
     heartRevealWrap.classList.remove("expanded");
     switchStage(stageWelcome);
     startRisingParticles();
+    playHeartIntro();
   }
 
-  openSurpriseBtn.addEventListener("click", () => {
+  function handleOpenSurprise(e) {
+    e.preventDefault();
+    e.stopPropagation();
     heartRevealWrap.classList.add("expanded");
-    window.setTimeout(startHeartGame, 520);
-  });
+    startHeartGame();
+  }
+
+  openSurpriseBtn.addEventListener("click", handleOpenSurprise);
+  openSurpriseBtn.addEventListener("touchend", handleOpenSurprise, { passive: false });
 
   targetHeart.addEventListener("click", () => {
     caughtCount += 1;
@@ -129,4 +193,5 @@
 
   // Init
   startRisingParticles();
+  playHeartIntro();
 })();
